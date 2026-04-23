@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="description" id="metaDesc" content="Emanuela Spalluto — studio di web design & code. Siti veloci che trasformano i visitatori in clienti." />
+<meta name="theme-color" content="#0a0a0a" />
+<title id="pageTitle">Emanuela Spalluto · studio / 2026 · design & code</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0a;
+    --bg-2:#141310;
+    --panel:#111110;
+    --ink:#ede4cf;        /* cream — main text on dark */
+    --muted:#8a8170;      /* muted warm grey-gold */
+    --line:rgba(201,162,74,.16);
+    --line-soft:rgba(237,228,207,.08);
+    --gold:#c9a24a;
+    --gold-deep:#a68538;
+    --gold-soft:rgba(201,162,74,.12);
+    --gold-glow:rgba(201,162,74,.35);
+    --radius:16px;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    font-weight:400;
+  }
+  ::selection{background:var(--gold);color:#000}
+
+  /* ---------- Backdrop ---------- */
+  .bg-layer{
+    position:fixed;inset:0;z-index:-2;pointer-events:none;
+    background:
+      radial-gradient(1200px 700px at 85% -5%, rgba(201,162,74,.10), transparent 65%),
+      radial-gradient(900px 500px at 10% 100%, rgba(201,162,74,.06), transparent 65%),
+      var(--bg);
+  }
+  .bg-grain{
+    position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .79 0 0 0 0 .63 0 0 0 0 .29 0 0 0 .12 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    mix-blend-mode:overlay;
+  }
+
+  /* ---------- Nav ---------- */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 28px;
+    backdrop-filter:blur(12px);
+    background:linear-gradient(to bottom, rgba(10,10,10,.75), rgba(10,10,10,.25));
+    border-bottom:1px solid transparent;
+    transition:border-color .3s var(--ease), background .3s var(--ease);
+  }
+  header.nav.scrolled{border-bottom-color:var(--line);background:rgba(10,10,10,.9)}
+  .logo{
+    display:inline-flex;align-items:center;gap:12px;
+    text-decoration:none;color:var(--ink);
+  }
+  .logo svg{width:34px;height:34px;display:block}
+  .logo-text{
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);
+    letter-spacing:.12em;text-transform:lowercase;
+  }
+  .logo-text b{color:var(--ink);font-weight:500}
+  nav ul{list-style:none;display:flex;gap:28px}
+  nav a{
+    color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;
+    transition:color .2s;position:relative;
+  }
+  nav a::after{
+    content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;
+    background:var(--gold);transition:width .3s var(--ease);
+  }
+  nav a:hover{color:var(--ink)}
+  nav a:hover::after{width:100%}
+  .nav-right{display:flex;align-items:center;gap:14px}
+  .lang-switch{
+    display:flex;gap:2px;padding:3px;
+    border:1px solid var(--line);border-radius:999px;
+    background:rgba(0,0,0,.3);
+    font-family:'JetBrains Mono',monospace;
+  }
+  .lang-switch button{
+    background:transparent;border:0;color:var(--muted);
+    padding:6px 10px;border-radius:999px;cursor:pointer;
+    transition:all .2s var(--ease);
+    text-transform:uppercase;letter-spacing:.1em;font-size:11px;font-weight:500;
+  }
+  .lang-switch button:hover{color:var(--ink)}
+  .lang-switch button.active{
+    background:var(--gold);color:#000;font-weight:700;
+  }
+  .nav-cta{
+    padding:9px 18px;border:1px solid var(--gold);
+    color:var(--gold);border-radius:999px;font-size:13px;
+    text-decoration:none;font-family:'JetBrains Mono',monospace;
+    transition:all .25s var(--ease);white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--gold);color:#000}
+  .burger{display:none;background:none;border:0;color:var(--ink);cursor:pointer;font-size:20px}
+
+  /* ---------- Layout ---------- */
+  section{padding:120px 28px;max-width:1200px;margin:0 auto;position:relative}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;font-size:12px;
+    color:var(--gold);letter-spacing:.14em;text-transform:lowercase;
+    display:inline-flex;align-items:center;gap:12px;margin-bottom:24px;
+  }
+  .eyebrow::before{content:"";width:28px;height:1px;background:var(--gold)}
+  h1,h2,h3{font-family:'Inter',sans-serif;font-weight:800;line-height:1.04;letter-spacing:-.025em}
+  h2{font-size:clamp(38px,5vw,64px);margin-bottom:22px}
+  h2 .accent{color:var(--gold)}
+  .lead{color:var(--muted);font-size:18px;max-width:640px;margin-bottom:54px}
+
+  /* Progress-bar motif (from business card) */
+  .bars{display:inline-flex;align-items:center;gap:6px;height:10px;margin-top:10px}
+  .bars i{display:block;height:10px;border-radius:2px;background:var(--gold)}
+  .bars i:nth-child(1){width:90px}
+  .bars i:nth-child(2){width:36px;opacity:.5}
+  .bars i:nth-child(3){width:10px;opacity:.25}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+    padding-top:140px;padding-bottom:80px;position:relative;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.3fr .9fr;gap:80px;align-items:center}
+  .hero-name{
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);
+    letter-spacing:.14em;margin-bottom:18px;
+  }
+  .hero-name b{color:var(--ink);font-weight:500}
+
+  .hero h1{
+    font-size:clamp(52px,7.5vw,104px);
+    letter-spacing:-.035em;margin-bottom:24px;font-weight:800;
+  }
+  .hero h1 .line{display:block;overflow:hidden}
+  .hero h1 .line span{display:inline-block}
+  .hero h1 .g{color:var(--gold)}
+
+  .hero-sub{
+    color:var(--muted);font-size:19px;max-width:540px;margin-bottom:38px;
+    line-height:1.6;
+  }
+  .hero-sub b{color:var(--ink);font-weight:500}
+  .hero-sub-right{
+    margin:36px auto 0;text-align:left;font-size:17px;
+    max-width:420px;
+  }
+  .web-tag{
+    font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--gold);
+    margin-bottom:28px;display:inline-block;letter-spacing:.05em;
+  }
+
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:15px 26px;border-radius:999px;font-weight:600;font-size:15px;
+    text-decoration:none;transition:all .3s var(--ease);
+    font-family:'Inter',sans-serif;cursor:pointer;border:0;letter-spacing:.01em;
+  }
+  .btn-primary{
+    background:var(--gold);color:#000;
+    box-shadow:0 10px 30px -10px rgba(201,162,74,.5);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 40px -10px rgba(201,162,74,.7)}
+  .btn-ghost{color:var(--ink);border:1px solid var(--line);background:transparent}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .btn .arrow{transition:transform .3s var(--ease)}
+  .btn:hover .arrow{transform:translateX(4px)}
+
+  /* Hero visual — big ES logo with concentric rings */
+  .hero-visual{position:relative;aspect-ratio:1/1;display:grid;place-items:center}
+  .hero-visual .rings{
+    position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
+  }
+  .hero-visual .rings i{
+    position:absolute;border-radius:50%;border:1px solid var(--gold);opacity:.35;
+  }
+  .hero-visual .rings i:nth-child(1){width:96%;height:96%;opacity:.12;animation:pulse 6s ease-in-out infinite}
+  .hero-visual .rings i:nth-child(2){width:72%;height:72%;opacity:.22;animation:pulse 6s ease-in-out infinite .6s}
+  .hero-visual .rings i:nth-child(3){width:48%;height:48%;opacity:.3;animation:pulse 6s ease-in-out infinite 1.2s}
+  .hero-visual .rings i:nth-child(4){width:26%;height:26%;opacity:.4;animation:pulse 6s ease-in-out infinite 1.8s}
+  @keyframes pulse{
+    0%,100%{transform:scale(1);opacity:.25}
+    50%{transform:scale(1.03);opacity:.45}
+  }
+
+  .es-badge{
+    position:relative;z-index:1;
+    width:min(320px,70%);aspect-ratio:1;
+    border-radius:26%;
+    border:2px solid var(--ink);
+    display:grid;place-items:center;
+    background:rgba(255,255,255,.02);
+    transition:transform .5s var(--ease);
+  }
+  .es-badge:hover{transform:translateY(-6px) rotate(-2deg)}
+  .es-badge svg{width:62%;height:62%}
+
+  /* Marquee */
+  .marquee{
+    margin-top:80px;overflow:hidden;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:20px 0;
+  }
+  .marquee-track{display:flex;gap:56px;animation:scroll 34s linear infinite;white-space:nowrap}
+  .marquee-track span{
+    font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);
+    display:inline-flex;align-items:center;gap:12px;letter-spacing:.03em;
+  }
+  .marquee-track span::before{content:"◇";color:var(--gold);font-size:10px}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ---------- Services ---------- */
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .service{
+    padding:36px 32px;border:1px solid var(--line);border-radius:var(--radius);
+    background:linear-gradient(180deg,rgba(201,162,74,.04),transparent);
+    transition:all .4s var(--ease);position:relative;overflow:hidden;
+  }
+  .service:hover{border-color:var(--gold);transform:translateY(-6px);background:rgba(201,162,74,.05)}
+  .service-num{
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold);
+    letter-spacing:.14em;margin-bottom:20px;display:block;
+  }
+  .service h3{font-size:22px;margin-bottom:12px;color:var(--ink)}
+  .service p{color:var(--muted);font-size:15px;line-height:1.65}
+  .service .metric{
+    margin-top:22px;padding-top:18px;border-top:1px dashed var(--line);
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold);
+    letter-spacing:.04em;
+  }
+
+  /* ---------- Work / Case studies ---------- */
+  .cases{display:flex;flex-direction:column;gap:24px;margin-top:20px}
+  .case{
+    display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;
+    padding:44px;border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--panel);
+    transition:all .4s var(--ease);
+  }
+  .case:hover{border-color:var(--gold);transform:translateY(-4px)}
+  .case:nth-child(even){grid-template-columns:.8fr 1.2fr}
+  .case:nth-child(even) .case-visual{order:-1}
+  .case-tag{
+    display:inline-block;padding:5px 12px;border:1px solid var(--line);
+    border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:11px;
+    color:var(--gold);letter-spacing:.12em;text-transform:lowercase;margin-bottom:18px;
+  }
+  .case h3{font-size:30px;margin-bottom:18px;font-weight:700}
+  .case .block{margin:16px 0}
+  .case .block-label{
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);
+    letter-spacing:.14em;text-transform:lowercase;margin-bottom:6px;
+  }
+  .case .block p{color:var(--ink);font-size:15px;line-height:1.65;opacity:.85}
+  .case-results{display:flex;gap:16px;margin-top:28px;flex-wrap:wrap}
+  .case-results div{
+    padding:14px 20px;background:rgba(201,162,74,.08);border:1px solid var(--line);
+    border-radius:10px;
+  }
+  .case-results strong{display:block;font-size:26px;color:var(--gold);font-family:'JetBrains Mono',monospace;letter-spacing:-.02em}
+  .case-results span{font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:lowercase}
+
+  .case-visual{
+    position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;
+    border:1px solid var(--line);background:#0f0e0c;
+  }
+  .browser-chrome{
+    position:absolute;top:0;left:0;right:0;padding:10px;
+    display:flex;gap:6px;background:#0a0a0a;border-bottom:1px solid var(--line);z-index:2;
+  }
+  .browser-chrome i{width:10px;height:10px;border-radius:50%;background:#2a2822;display:block}
+  .browser-chrome i:nth-child(1){background:#a68538}
+  .browser-chrome i:nth-child(2){background:#c9a24a}
+  .browser-chrome i:nth-child(3){background:#ede4cf}
+  .mock{
+    position:absolute;inset:32px 0 0 0;padding:22px;
+    display:flex;flex-direction:column;gap:8px;
+    background:linear-gradient(180deg,#141310,#0a0a0a);
+  }
+  .mock-row{height:10px;border-radius:4px;background:rgba(237,228,207,.08)}
+  .mock-row.w80{width:80%}
+  .mock-row.w60{width:60%}
+  .mock-row.w40{width:40%}
+  .mock-hero{
+    height:40%;border-radius:8px;margin-bottom:12px;
+    background:linear-gradient(135deg,var(--gold),var(--gold-deep));opacity:.75;
+  }
+  .mock-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;flex:1}
+  .mock-grid div{background:rgba(201,162,74,.1);border-radius:6px}
+  .mock-variant-2 .mock-hero{background:linear-gradient(135deg,var(--gold),var(--ink));opacity:.45}
+  .mock-variant-3 .mock-hero{background:linear-gradient(135deg,var(--gold-deep),var(--gold));opacity:.6}
+
+  /* ---------- Experience timeline ---------- */
+  .timeline{position:relative;padding-left:42px;margin-top:30px}
+  .timeline::before{
+    content:"";position:absolute;left:10px;top:16px;bottom:16px;
+    width:1px;background:linear-gradient(to bottom, transparent, var(--line) 10%, var(--line) 90%, transparent);
+  }
+  .exp{position:relative;padding:26px 0 30px;border-bottom:1px dashed var(--line)}
+  .exp:last-child{border-bottom:0}
+  .exp::before{
+    content:"";position:absolute;left:-37px;top:34px;
+    width:12px;height:12px;border-radius:50%;
+    border:2px solid var(--gold);background:var(--bg);
+    box-shadow:0 0 0 4px rgba(201,162,74,.08);
+  }
+  .exp-top{display:flex;gap:20px;flex-wrap:wrap;align-items:baseline;margin-bottom:8px}
+  .exp-year{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold);letter-spacing:.1em;white-space:nowrap}
+  .exp-company{font-size:22px;font-weight:700;color:var(--ink);letter-spacing:-.015em}
+  .exp-role{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);letter-spacing:.06em;margin-bottom:12px;display:block}
+  .exp-desc{color:var(--muted);font-size:15px;line-height:1.65;max-width:680px}
+  .exp-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .exp-tag{font-family:'JetBrains Mono',monospace;font-size:10px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted);letter-spacing:.1em;text-transform:lowercase}
+
+  /* ---------- Stack ---------- */
+  .stack-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:20px}
+  .stack-item{
+    aspect-ratio:1;border:1px solid var(--line);border-radius:12px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);
+    background:rgba(255,255,255,.015);transition:all .3s var(--ease);
+    text-align:center;padding:10px;
+  }
+  .stack-item:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-4px);background:rgba(201,162,74,.05)}
+  .stack-item svg{width:30px;height:30px}
+  .stack-item .lbl{font-size:11px;letter-spacing:.04em}
+
+  /* ---------- Testimonials ---------- */
+  .testimonials{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:920px;margin:0 auto}
+  .testimonial{
+    padding:34px;border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--panel);position:relative;transition:all .3s var(--ease);
+  }
+  .testimonial:hover{border-color:var(--gold);transform:translateY(-4px)}
+  .testimonial::before{
+    content:"“";position:absolute;top:14px;left:30px;
+    font-size:80px;color:var(--gold);line-height:1;font-family:Georgia,serif;
+  }
+  .testimonial p{font-size:15px;color:var(--ink);margin:50px 0 26px;line-height:1.7;opacity:.9}
+  .testi-author{display:flex;align-items:center;gap:14px;padding-top:20px;border-top:1px solid var(--line)}
+  .testi-avatar{
+    width:44px;height:44px;border-radius:50%;
+    background:var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'JetBrains Mono',monospace;font-weight:700;color:#000;font-size:13px;
+  }
+  .testi-author strong{display:block;font-size:14px;font-weight:600}
+  .testi-author span{font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace}
+
+  /* ---------- Blog ---------- */
+  .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .post{
+    padding:30px;border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--panel);cursor:pointer;
+    transition:all .3s var(--ease);text-decoration:none;color:inherit;
+    display:flex;flex-direction:column;
+  }
+  .post:hover{border-color:var(--gold);transform:translateY(-4px)}
+  .post-meta{
+    display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);
+    letter-spacing:.1em;text-transform:lowercase;
+  }
+  .post-meta .cat{color:var(--gold)}
+  .post h3{font-size:20px;margin-bottom:12px;line-height:1.3;font-weight:700}
+  .post p{color:var(--muted);font-size:14px;flex-grow:1;line-height:1.6}
+  .post .read{
+    margin-top:22px;font-family:'JetBrains Mono',monospace;font-size:12px;
+    color:var(--gold);display:inline-flex;align-items:center;gap:6px;
+    transition:gap .2s;
+  }
+  .post:hover .read{gap:10px}
+
+  /* ---------- CTA / Contact ---------- */
+  .cta-final{
+    text-align:center;padding:100px 28px;
+    background:
+      radial-gradient(800px 400px at 50% 50%, rgba(201,162,74,.14), transparent 70%),
+      linear-gradient(180deg,rgba(20,19,16,.8),transparent);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    margin-top:80px;
+  }
+  .cta-final h2{margin:0 auto 20px;max-width:800px}
+  .cta-final p{color:var(--muted);max-width:540px;margin:0 auto 36px;font-size:18px;line-height:1.6}
+
+  /* Contact card block */
+  .contact-card{
+    max-width:780px;margin:50px auto 0;
+    display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;text-align:left;
+  }
+  .contact-item{padding:28px 28px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
+  .contact-item .k{
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);
+    letter-spacing:.12em;
+  }
+  .contact-item .v{color:var(--ink);font-size:15px;font-weight:500;word-break:break-word}
+  .contact-item .v a{color:var(--ink);text-decoration:none;transition:color .2s}
+  .contact-item .v a:hover{color:var(--gold)}
+
+  /* ---------- Footer ---------- */
+  footer{
+    padding:50px 28px 40px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:center;
+    font-size:13px;color:var(--muted);max-width:1200px;margin:0 auto;
+    font-family:'JetBrains Mono',monospace;
+  }
+  footer .foot-left{display:flex;align-items:center;gap:14px}
+  footer .foot-left svg{width:22px;height:22px}
+  .social{display:flex;gap:18px}
+  .social a{color:var(--muted);text-decoration:none;transition:color .2s}
+  .social a:hover{color:var(--gold)}
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0;transform:translateY(24px);transition:all .8s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- Cursor follower ---------- */
+  .cursor-glow{
+    position:fixed;pointer-events:none;z-index:-1;
+    width:460px;height:460px;border-radius:50%;
+    background:radial-gradient(circle, rgba(201,162,74,.10), transparent 60%);
+    transform:translate(-50%,-50%);transition:opacity .3s;
+    opacity:0;
+  }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width:900px){
+    section{padding:80px 20px}
+    nav ul{display:none}
+    .burger{display:block}
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .hero-visual{max-width:340px;margin:0 auto}
+    .services,.testimonials,.blog-grid{grid-template-columns:1fr}
+    .case,.case:nth-child(even){grid-template-columns:1fr;gap:24px;padding:28px}
+    .case:nth-child(even) .case-visual{order:0}
+    .stack-grid{grid-template-columns:repeat(3,1fr)}
+    header.nav{padding:14px 20px}
+    .nav-cta{display:none}
+    .contact-card{grid-template-columns:1fr}
+    .logo-text{display:none}
+  }
+  @media (max-width:520px){
+    .lang-switch button{padding:5px 7px;font-size:10px}
+    h2{font-size:34px}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+    .marquee-track{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-layer"></div>
+<div class="bg-grain"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- Reusable ES logo template (inline via <use>) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="es-logo" viewBox="0 0 100 100">
+    <rect x="4" y="4" width="92" height="92" rx="22" fill="none" stroke="currentColor" stroke-width="4"/>
+    <!-- E: three horizontal bars -->
+    <rect x="24" y="38" width="24" height="4.5" rx="1" fill="#ede4cf"/>
+    <rect x="24" y="48" width="16" height="4.5" rx="1" fill="#ede4cf"/>
+    <rect x="24" y="58" width="24" height="4.5" rx="1" fill="#ede4cf"/>
+    <!-- S -->
+    <text x="74" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="42" font-weight="800" fill="#c9a24a" letter-spacing="-2">S</text>
+  </symbol>
+</svg>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a href="#top" class="logo">
+    <svg style="color:var(--ink)"><use href="#es-logo"/></svg>
+    <span class="logo-text">studio&nbsp;<b>emanuela&nbsp;spalluto</b>&nbsp;/&nbsp;2026</span>
+  </a>
+  <nav>
+    <ul>
+      <li><a href="#services" data-i18n="nav.services">Servizi</a></li>
+      <li><a href="#experience" data-i18n="nav.experience">Esperienze</a></li>
+      <li><a href="#testimonials" data-i18n="nav.testimonials">Testimonianze</a></li>
+    </ul>
+  </nav>
+  <div class="nav-right">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="it" class="active">IT</button>
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="fr">FR</button>
+    </div>
+    <a href="#contact" class="nav-cta" data-i18n="nav.cta">→ Contattami</a>
+    <button class="burger" aria-label="menu">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-name reveal">
+        <span data-i18n="hero.name">studio / 2026</span>
+      </div>
+      <h1 class="reveal">
+        <span class="line"><span data-i18n="hero.title.l1">Siti veloci</span></span>
+        <span class="line"><span data-i18n="hero.title.l2">che trasformano</span></span>
+        <span class="line">
+          <span data-i18n="hero.title.l3prefix">i visitatori in </span><span class="g" data-i18n="hero.title.l3accent">clienti.</span>
+        </span>
+      </h1>
+      <div class="cta-row reveal">
+        <a href="#contact" class="btn btn-primary"><span data-i18n="hero.ctaPrimary">Parliamo del vostro progetto</span> <span class="arrow">→</span></a>
+        <a href="#experience" class="btn btn-ghost" data-i18n="hero.ctaSecondary">Vedi le esperienze</a>
+      </div>
+      <div class="bars reveal" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+
+    <div class="reveal">
+      <div class="hero-visual" id="heroVisual">
+        <div class="rings"><i></i><i></i><i></i><i></i></div>
+        <div class="es-badge" id="esBadge">
+          <svg style="color:var(--ink)"><use href="#es-logo"/></svg>
+        </div>
+      </div>
+      <p class="hero-sub hero-sub-right reveal" data-i18n-html="hero.sub">
+        Sono <b>Emanuela Spalluto</b>, sviluppatrice web freelance in Puglia. Disegno le vostre interfacce e le sviluppo io stessa, dal primo wireframe alla messa online.
+      </p>
+    </div>
+  </div>
+
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>React</span><span>Next.js</span><span>Vue</span><span>Nuxt</span><span>TypeScript</span>
+      <span>Node.js</span><span>WordPress</span><span>Headless CMS</span><span>Tailwind</span>
+      <span>GSAP</span><span>Framer Motion</span><span>Core Web Vitals</span><span data-i18n="marquee.a11y">Accessibilità WCAG</span>
+      <span>React</span><span>Next.js</span><span>Vue</span><span>Nuxt</span><span>TypeScript</span>
+      <span>Node.js</span><span>WordPress</span><span>Headless CMS</span><span>Tailwind</span>
+      <span>GSAP</span><span>Framer Motion</span><span>Core Web Vitals</span><span data-i18n="marquee.a11y">Accessibilità WCAG</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="eyebrow reveal" data-i18n="services.eyebrow">01 / servizi</div>
+  <h2 class="reveal" data-i18n-html="services.h2">Il vostro sito, <span class="accent">davvero pensato</span> per vendere.</h2>
+  <p class="lead reveal" data-i18n="services.lead">Tre modi di lavorare insieme, a seconda di dove vi trovate oggi.</p>
+
+  <div class="services">
+    <div class="service reveal">
+      <span class="service-num">(01)</span>
+      <h3 data-i18n="services.s1.title">Siti e landing page che convertono</h3>
+      <p data-i18n="services.s1.desc">One-page, multi-pagina, e-commerce. Struttura chiara, messaggio preciso, funnel pensato per l'azione.</p>
+      <div class="metric" data-i18n="services.s1.metric">→ Tasso di conversione ×2 in media</div>
+    </div>
+    <div class="service reveal">
+      <span class="service-num">(02)</span>
+      <h3 data-i18n="services.s2.title">Applicazioni web su misura</h3>
+      <p data-i18n="services.s2.desc">Dashboard, aree clienti, strumenti interni. React / Vue lato front, Node / headless CMS lato back.</p>
+      <div class="metric" data-i18n="services.s2.metric">→ Architettura scalabile e manutenibile</div>
+    </div>
+    <div class="service reveal">
+      <span class="service-num">(03)</span>
+      <h3 data-i18n="services.s3.title">Audit e ottimizzazione performance</h3>
+      <p data-i18n="services.s3.desc">Core Web Vitals, SEO tecnica, accessibilità. Rimetto il vostro sito esistente in ordine di marcia.</p>
+      <div class="metric" data-i18n="services.s3.metric">→ LCP sotto i 2 s · punteggio 95+ Lighthouse</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="eyebrow reveal" data-i18n="exp.eyebrow">02 / esperienze</div>
+  <h2 class="reveal" data-i18n-html="exp.h2">Dove ho <span class="accent">costruito finora.</span></h2>
+  <p class="lead reveal" data-i18n="exp.lead">Da Bari a Milano passando per Lecce: sei anni di codice, di team diversi, di errori trasformati in sistemi.</p>
+
+  <div class="timeline">
+
+    <article class="exp reveal">
+      <div class="exp-top">
+        <span class="exp-year" data-i18n="exp.e1.year">apr 2026 — oggi</span>
+        <span class="exp-company" data-i18n="exp.e1.company">Studio Spalluto · Novoli</span>
+      </div>
+      <span class="exp-role" data-i18n="exp.e1.role">Freelance · design & code</span>
+      <p class="exp-desc" data-i18n="exp.e1.desc">Progetti su misura per brand italiani e internazionali. Dal primo wireframe al deploy, con un occhio alla velocità e uno alla tipografia.</p>
+      <div class="exp-tags"><span class="exp-tag">Next.js</span><span class="exp-tag">WordPress</span><span class="exp-tag">Shopify</span><span class="exp-tag">SEO</span></div>
+    </article>
+
+    <article class="exp reveal">
+      <div class="exp-top">
+        <span class="exp-year" data-i18n="exp.e2.year">gen — mar 2026</span>
+        <span class="exp-company" data-i18n="exp.e2.company">Collettivo Digitale · Milano</span>
+      </div>
+      <span class="exp-role" data-i18n="exp.e2.role">Lead Frontend Developer (contratto)</span>
+      <p class="exp-desc" data-i18n="exp.e2.desc">Guida del team front su un prodotto SaaS B2B. Refactor di una codebase legacy verso React + TypeScript, con riduzione del bundle del 62% e onboarding ridotto a 3 passaggi.</p>
+      <div class="exp-tags"><span class="exp-tag">React</span><span class="exp-tag">TypeScript</span><span class="exp-tag">Node.js</span><span class="exp-tag">Design System</span></div>
+    </article>
+
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="eyebrow reveal" data-i18n="testi.eyebrow">03 / testimonianze</div>
+  <h2 class="reveal" data-i18n-html="testi.h2">Cosa dicono <span class="accent">i clienti.</span></h2>
+  <p class="lead reveal" data-i18n="testi.lead">I feedback che contano davvero arrivano sempre diversi mesi dopo la messa online.</p>
+
+  <div class="testimonials">
+    <div class="testimonial reveal">
+      <p data-i18n="testi.t1.quote">Da quando il sito è online, le prenotazioni del weekend sono raddoppiate. La gente trova il menu, vede le foto e prenota direttamente dal telefono. Cambia tutto.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">L</div>
+        <div><strong>Lorenzo</strong><span data-i18n="testi.t1.role">Proprietario · Bar a Lecce</span></div>
+      </div>
+    </div>
+    <div class="testimonial reveal">
+      <p data-i18n="testi.t2.quote">Il sito ha portato l'hotel fuori dal nostro circuito locale. Più visite, più richieste, più clienti veri — non più solo curiosi che guardano e basta.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">A</div>
+        <div><strong>Anna</strong><span data-i18n="testi.t2.role">Direttrice · Hotel a Gallipoli</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<section class="cta-final" id="contact">
+  <div class="eyebrow reveal" style="justify-content:center;display:inline-flex" data-i18n="cta.eyebrow">contact / info</div>
+  <h2 class="reveal" data-i18n-html="cta.h2">Ne parliamo <span class="accent">davanti a un caffè</span>?</h2>
+  <p class="reveal" data-i18n="cta.text">Scrivetemi in due righe cosa avete in mente. Rispondo entro 48 h, in video o di persona.</p>
+
+  <div class="contact-card reveal">
+    <div class="contact-item">
+      <span class="k">tel</span>
+      <span class="v"><a href="tel:+393716913132">+39 371 691 3132</a></span>
+    </div>
+    <div class="contact-item">
+      <span class="k">adr</span>
+      <span class="v">Via Gaetano Bruneti 37<br>73051 Novoli, IT</span>
+    </div>
+    <div class="contact-item">
+      <span class="k">web</span>
+      <span class="v"><a href="https://spallutoemanuela.it">spallutoemanuela.it</a></span>
+    </div>
+  </div>
+
+  <div class="cta-row reveal" style="justify-content:center;margin-top:40px">
+    <a href="mailto:hello@spallutoemanuela.it" class="btn btn-primary">hello@spallutoemanuela.it <span class="arrow">→</span></a>
+    <a href="#experience" class="btn btn-ghost" data-i18n="cta.secondary">Rivedi le esperienze</a>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-left">
+    <svg style="color:var(--gold)"><use href="#es-logo"/></svg>
+    <span data-i18n="footer.text">© 2026 Emanuela Spalluto · design & code · Novoli / remote</span>
+  </div>
+</footer>
+
+<script>
+  // ---------------- i18n dictionary ----------------
+  const I18N = {
+    it: {
+      'page.title': 'Emanuela Spalluto · studio / 2026 · design & code',
+      'page.desc': 'Emanuela Spalluto — studio di web design & code. Siti veloci che trasformano i visitatori in clienti.',
+      'nav.services':'Servizi','nav.experience':'Esperienze','nav.stack':'Stack','nav.testimonials':'Testimonianze','nav.blog':'Blog','nav.cta':'→ Contattami',
+      'hero.name':'studio / 2026',
+      'hero.title.l1':'Siti veloci','hero.title.l2':'che trasformano','hero.title.l3prefix':'i visitatori in ','hero.title.l3accent':'clienti.',
+      'hero.sub':'Sono <b>Emanuela Spalluto</b>, sviluppatrice web freelance in Puglia. Disegno le vostre interfacce e le sviluppo io stessa, dal primo wireframe alla messa online.',
+      'hero.ctaPrimary':'Parliamo del vostro progetto','hero.ctaSecondary':'Vedi le esperienze',
+      'marquee.a11y':'Accessibilità WCAG',
+      'services.eyebrow':'01 / servizi',
+      'services.h2':'Il vostro sito, <span class="accent">davvero pensato</span> per vendere.',
+      'services.lead':'Tre modi di lavorare insieme, a seconda di dove vi trovate oggi.',
+      'services.s1.title':'Siti e landing page che convertono',
+      'services.s1.desc':'One-page, multi-pagina, e-commerce. Struttura chiara, messaggio preciso, funnel pensato per l\'azione.',
+      'services.s1.metric':'→ Tasso di conversione ×2 in media',
+      'services.s2.title':'Applicazioni web su misura',
+      'services.s2.desc':'Dashboard, aree clienti, strumenti interni. React / Vue lato front, Node / headless CMS lato back.',
+      'services.s2.metric':'→ Architettura scalabile e manutenibile',
+      'services.s3.title':'Audit e ottimizzazione performance',
+      'services.s3.desc':'Core Web Vitals, SEO tecnica, accessibilità. Rimetto il vostro sito esistente in ordine di marcia.',
+      'services.s3.metric':'→ LCP sotto i 2 s · punteggio 95+ Lighthouse',
+      'work.eyebrow':'02 / casi studio',
+      'work.h2':'Il problema. La mia soluzione. <span class="accent">Il risultato.</span>',
+      'work.lead':'Tre progetti recenti, raccontati dal vincolo iniziale fino al numero finale misurato sei mesi dopo.',
+      'work.lbl.problem':'problema','work.lbl.solution':'soluzione','work.lbl.result':'risultato',
+      'work.c1.tag':'e-commerce · next.js',
+      'work.c1.title':'Atelier Noé — boutique artigianale rilanciata',
+      'work.c1.problem':'Shopify pesante, 6 s di caricamento su mobile, frequenza di rimbalzo al 72%. Le vendite stagnavano nonostante il traffico in crescita.',
+      'work.c1.solution':'Ricostruzione in Next.js + Sanity headless, immagini AVIF generate al volo, checkout Stripe integrato, cache edge.',
+      'work.c1.result':'Caricamento diviso per 4. Carrelli abbandonati in caduta libera. Stagione natalizia da record.',
+      'work.c1.s1':'vendite / mese','work.c1.s2':'tempo di caricamento','work.c1.s3':'lighthouse mobile',
+      'work.c2.tag':'saas · react + node',
+      'work.c2.title':'Finopilot — SaaS di monitoraggio finanziario B2B',
+      'work.c2.problem':'MVP in no-code che si rompeva in demo, onboarding a 9 passaggi, churn utenti massiccio la prima settimana.',
+      'work.c2.solution':'Refactor in React + API Node pulita, onboarding ridotto a 3 passaggi con empty state guidati e animati.',
+      'work.c2.result':'Primo round di raccolta firmato. Demo prodotto chiusa in 4 minuti invece di 15.',
+      'work.c2.s1':'churn G+7','work.c2.s2':'attivazione','work.c2.s3':'seed raccolto',
+      'work.c3.tag':'sito vetrina · wordpress headless',
+      'work.c3.title':'Studio Lefèvre — avvocati, fiducia e chiarezza',
+      'work.c3.problem':'Sito datato, non responsive, nessun form di contatto qualificato. I prospect chiamavano senza contesto.',
+      'work.c3.solution':'WordPress in backoffice, front Next.js, form intelligente con qualificazione per area legale.',
+      'work.c3.result':'I dossier arrivano pre-qualificati. Lo studio firma il 30% di appuntamenti in più realmente convertiti.',
+      'work.c3.s1':'lead qualificati','work.c3.s2':'lcp mobile','work.c3.s3':'accessibilità',
+      'exp.eyebrow':'02 / esperienze',
+      'exp.h2':'Due tappe, <span class="accent">un anno.</span>',
+      'exp.lead':'Dal 2026: da lead frontend in un team milanese allo studio indipendente a Novoli.',
+      'exp.e1.year':'apr 2026 — oggi','exp.e1.company':'Studio Spalluto · Novoli','exp.e1.role':'Freelance · design & code',
+      'exp.e1.desc':'Progetti su misura per brand italiani e internazionali. Dal primo wireframe al deploy, con un occhio alla velocità e uno alla tipografia.',
+      'exp.e2.year':'gen — mar 2026','exp.e2.company':'Collettivo Digitale · Milano','exp.e2.role':'Lead Frontend Developer (contratto)',
+      'exp.e2.desc':'Guida del team front su un prodotto SaaS B2B. Refactor di una codebase legacy verso React + TypeScript, con riduzione del bundle del 62% e onboarding ridotto a 3 passaggi.',
+      'stack.eyebrow':'03 / stack tecnico',
+      'stack.h2':'Gli strumenti giusti. <span class="accent">Per il vostro problema.</span>',
+      'stack.lead':'La scelta tecnologica segue il vostro contesto, mai il contrario. Ecco la palette in cui pesco.',
+      'testi.eyebrow':'03 / testimonianze',
+      'testi.h2':'Cosa dicono <span class="accent">i clienti.</span>',
+      'testi.lead':'I feedback che contano davvero arrivano sempre diversi mesi dopo la messa online.',
+      'testi.t1.quote':'Da quando il sito è online, le prenotazioni del weekend sono raddoppiate. La gente trova il menu, vede le foto e prenota direttamente dal telefono. Cambia tutto.',
+      'testi.t1.role':'Proprietario · Bar a Lecce',
+      'testi.t2.quote':'Il sito ha portato l\'hotel fuori dal nostro circuito locale. Più visite, più richieste, più clienti veri — non più solo curiosi che guardano e basta.',
+      'testi.t2.role':'Direttrice · Hotel a Gallipoli',
+      'blog.eyebrow':'04 / blog tecnico',
+      'blog.h2':'Appunti dal campo, <span class="accent">senza fuffa.</span>',
+      'blog.lead':'Qualche ricetta breve, scritta quando un progetto mi costringe a scavare un tema preciso.',
+      'blog.p1.cat':'performance','blog.p1.title':'Come ottimizzare le immagini per il web nel 2026',
+      'blog.p1.excerpt':'AVIF, WebP, <code>srcset</code> fatto bene e <code>loading="lazy"</code>: il kit minimo per dividere il vostro LCP per 3.',
+      'blog.p2.cat':'seo tecnica','blog.p2.title':'Next.js App Router: le trappole SEO che tutti dimentichiamo',
+      'blog.p2.excerpt':'Metadata dinamici, canonical, sitemap in stream. I tre errori che mi sono costati clienti — e come evitarli.',
+      'blog.p3.cat':'ui · css','blog.p3.title':'Micro-interazioni: 3 principi per non cadere nel gadget',
+      'blog.p3.excerpt':'Quando un\'animazione serve l\'utente vs quando lo stufa. Esempi di codice GSAP e CSS nativo.',
+      'blog.read':'Leggi l\'articolo →',
+      'cta.eyebrow':'contact / info',
+      'cta.h2':'Ne parliamo <span class="accent">davanti a un caffè</span>?',
+      'cta.text':'Scrivetemi in due righe cosa avete in mente. Rispondo entro 48 h, in video o di persona.',
+      'cta.secondary':'Rivedi le esperienze',
+      'footer.text':'© 2026 Emanuela Spalluto · design & code · Novoli / remote'
+    },
+    en: {
+      'page.title': 'Emanuela Spalluto · studio / 2026 · design & code',
+      'page.desc': 'Emanuela Spalluto — web design & code studio. Fast websites that turn visitors into clients.',
+      'nav.services':'Services','nav.experience':'Experience','nav.stack':'Stack','nav.testimonials':'Testimonials','nav.blog':'Blog','nav.cta':'→ Get in touch',
+      'hero.name':'studio / 2026',
+      'hero.title.l1':'Fast websites','hero.title.l2':'that turn','hero.title.l3prefix':'visitors into ','hero.title.l3accent':'clients.',
+      'hero.sub':'I\'m <b>Emanuela Spalluto</b>, a freelance web developer based in Puglia, Italy. I design your interfaces and code them myself, from the first wireframe to launch day.',
+      'hero.ctaPrimary':'Let\'s talk about your project','hero.ctaSecondary':'See the experience',
+      'marquee.a11y':'WCAG accessibility',
+      'services.eyebrow':'01 / services',
+      'services.h2':'Your site, <span class="accent">truly built</span> to sell.',
+      'services.lead':'Three ways to work together, depending on where you are today.',
+      'services.s1.title':'Sites & landing pages that convert',
+      'services.s1.desc':'One-page, multi-page, e-commerce. Clear structure, precise message, funnel built for action.',
+      'services.s1.metric':'→ Conversion rate ×2 on average',
+      'services.s2.title':'Custom web applications',
+      'services.s2.desc':'Dashboards, client portals, internal tools. React / Vue on the front, Node / headless CMS on the back.',
+      'services.s2.metric':'→ Scalable & maintainable architecture',
+      'services.s3.title':'Performance audit & optimization',
+      'services.s3.desc':'Core Web Vitals, technical SEO, accessibility. I bring your existing site back up to speed.',
+      'services.s3.metric':'→ LCP under 2 s · 95+ Lighthouse score',
+      'work.eyebrow':'02 / case studies',
+      'work.h2':'The problem. My solution. <span class="accent">The result.</span>',
+      'work.lead':'Three recent projects, told from the starting constraint to the final number measured six months later.',
+      'work.lbl.problem':'problem','work.lbl.solution':'solution','work.lbl.result':'result',
+      'work.c1.tag':'e-commerce · next.js',
+      'work.c1.title':'Atelier Noé — artisan boutique relaunched',
+      'work.c1.problem':'Heavy Shopify, 6 s load time on mobile, 72% bounce rate. Sales were flat despite rising traffic.',
+      'work.c1.solution':'Rebuilt on Next.js + Sanity headless, AVIF images on the fly, embedded Stripe checkout, edge caching.',
+      'work.c1.result':'Load time divided by 4. Cart abandonment in free fall. Record-breaking Christmas season.',
+      'work.c1.s1':'sales / month','work.c1.s2':'load time','work.c1.s3':'lighthouse mobile',
+      'work.c2.tag':'saas · react + node',
+      'work.c2.title':'Finopilot — B2B financial tracking SaaS',
+      'work.c2.problem':'No-code MVP that broke in demos, 9-step onboarding, massive user churn in the first week.',
+      'work.c2.solution':'Rebuilt in React + clean Node API, onboarding cut to 3 steps with guided, animated empty states.',
+      'work.c2.result':'First funding round signed. Product demo wrapped in 4 minutes instead of 15.',
+      'work.c2.s1':'churn D+7','work.c2.s2':'activation','work.c2.s3':'seed raised',
+      'work.c3.tag':'showcase site · headless wordpress',
+      'work.c3.title':'Lefèvre Law Firm — lawyers, trust and clarity',
+      'work.c3.problem':'Dated site, non-responsive, no qualified contact form. Prospects were calling with zero context.',
+      'work.c3.solution':'WordPress backoffice, Next.js front, smart form with qualification by legal area.',
+      'work.c3.result':'Files arrive pre-qualified. The firm signs 30% more genuinely-converted appointments.',
+      'work.c3.s1':'qualified leads','work.c3.s2':'mobile lcp','work.c3.s3':'accessibility',
+      'exp.eyebrow':'02 / experience',
+      'exp.h2':'Two chapters, <span class="accent">one year.</span>',
+      'exp.lead':'Since 2026: from frontend lead in a Milan team to an independent studio in Novoli.',
+      'exp.e1.year':'apr 2026 — today','exp.e1.company':'Studio Spalluto · Novoli','exp.e1.role':'Freelance · design & code',
+      'exp.e1.desc':'Custom projects for Italian and international brands. From the first wireframe to deploy, with an eye on speed and another on typography.',
+      'exp.e2.year':'jan — mar 2026','exp.e2.company':'Collettivo Digitale · Milan','exp.e2.role':'Lead Frontend Developer (contract)',
+      'exp.e2.desc':'Leading the frontend team on a B2B SaaS product. Refactor of a legacy codebase to React + TypeScript, with a 62% bundle-size reduction and onboarding cut to 3 steps.',
+      'stack.eyebrow':'03 / tech stack',
+      'stack.h2':'The right tools. <span class="accent">For your problem.</span>',
+      'stack.lead':'Tech choices follow your context, never the other way around. Here\'s the palette I draw from.',
+      'testi.eyebrow':'03 / testimonials',
+      'testi.h2':'What <span class="accent">clients say.</span>',
+      'testi.lead':'The feedback that really matters always comes months after launch.',
+      'testi.t1.quote':'Since the site went live, weekend reservations have doubled. People find the menu, see the photos and book directly from their phone. It changes everything.',
+      'testi.t1.role':'Owner · Bar in Lecce',
+      'testi.t2.quote':'The site took the hotel out of our local circuit. More visits, more inquiries, more real bookings — not just curious browsers anymore.',
+      'testi.t2.role':'Manager · Hotel in Gallipoli',
+      'blog.eyebrow':'04 / tech blog',
+      'blog.h2':'Field notes, <span class="accent">no bullshit.</span>',
+      'blog.lead':'A few short recipes, written when a project forces me to dig into a specific topic.',
+      'blog.p1.cat':'performance','blog.p1.title':'How to optimize images for the web in 2026',
+      'blog.p1.excerpt':'AVIF, WebP, a proper <code>srcset</code> and <code>loading="lazy"</code>: the minimum kit to divide your LCP by 3.',
+      'blog.p2.cat':'technical seo','blog.p2.title':'Next.js App Router: the SEO pitfalls everyone forgets',
+      'blog.p2.excerpt':'Dynamic metadata, canonicals, streamed sitemap. The three mistakes that cost me clients — and how to avoid them.',
+      'blog.p3.cat':'ui · css','blog.p3.title':'Micro-interactions: 3 principles to avoid gimmicks',
+      'blog.p3.excerpt':'When an animation serves the user vs when it annoys them. GSAP and native CSS examples.',
+      'blog.read':'Read the article →',
+      'cta.eyebrow':'contact / info',
+      'cta.h2':'Let\'s <span class="accent">chat over coffee</span>?',
+      'cta.text':'Email me in two lines what\'s on your mind. I reply within 48 h, over video or in person.',
+      'cta.secondary':'See the experience again',
+      'footer.text':'© 2026 Emanuela Spalluto · design & code · Novoli / remote'
+    },
+    fr: {
+      'page.title': 'Emanuela Spalluto · studio / 2026 · design & code',
+      'page.desc': 'Emanuela Spalluto — studio web design & code. Des sites rapides qui transforment les visiteurs en clients.',
+      'nav.services':'Services','nav.experience':'Expérience','nav.stack':'Stack','nav.testimonials':'Témoignages','nav.blog':'Blog','nav.cta':'→ Me contacter',
+      'hero.name':'studio / 2026',
+      'hero.title.l1':'Des sites rapides','hero.title.l2':'qui transforment','hero.title.l3prefix':'les visiteurs en ','hero.title.l3accent':'clients.',
+      'hero.sub':'Je suis <b>Emanuela Spalluto</b>, développeuse web freelance basée dans les Pouilles. Je dessine vos interfaces et je les code moi-même, du premier wireframe à la mise en ligne.',
+      'hero.ctaPrimary':'Discutons de votre projet','hero.ctaSecondary':'Voir l\'expérience',
+      'marquee.a11y':'Accessibilité WCAG',
+      'services.eyebrow':'01 / services',
+      'services.h2':'Votre site, <span class="accent">vraiment pensé</span> pour vendre.',
+      'services.lead':'Trois manières de travailler ensemble, selon là où vous en êtes aujourd\'hui.',
+      'services.s1.title':'Sites & landing pages qui convertissent',
+      'services.s1.desc':'One-page, multi-pages, e-commerce. Structure claire, message précis, tunnel pensé pour l\'action.',
+      'services.s1.metric':'→ Taux de conversion ×2 en moyenne',
+      'services.s2.title':'Applications web sur mesure',
+      'services.s2.desc':'Dashboards, espaces client, outils internes. React / Vue côté front, Node / headless CMS côté back.',
+      'services.s2.metric':'→ Architecture scalable & maintenable',
+      'services.s3.title':'Audit & optimisation performance',
+      'services.s3.desc':'Core Web Vitals, SEO technique, accessibilité. Je remets votre site existant en ordre de marche.',
+      'services.s3.metric':'→ LCP sous 2 s · score 95+ Lighthouse',
+      'work.eyebrow':'02 / études de cas',
+      'work.h2':'Le problème. Ma solution. <span class="accent">Le résultat.</span>',
+      'work.lead':'Trois projets récents, racontés depuis la contrainte de départ jusqu\'au chiffre final mesuré six mois après.',
+      'work.lbl.problem':'problème','work.lbl.solution':'solution','work.lbl.result':'résultat',
+      'work.c1.tag':'e-commerce · next.js',
+      'work.c1.title':'Atelier Noé — boutique artisanale relancée',
+      'work.c1.problem':'Shopify lourd, temps de chargement 6 s sur mobile, taux de rebond à 72 %. Les ventes stagnaient malgré un trafic en hausse.',
+      'work.c1.solution':'Reconstruction en Next.js + Sanity headless, images AVIF générées à la volée, checkout Stripe embarqué, cache edge.',
+      'work.c1.result':'Chargement divisé par 4. Paniers abandonnés en chute libre. Saison de Noël record.',
+      'work.c1.s1':'ventes / mois','work.c1.s2':'temps de chargement','work.c1.s3':'lighthouse mobile',
+      'work.c2.tag':'saas · react + node',
+      'work.c2.title':'Finopilot — SaaS de suivi financier B2B',
+      'work.c2.problem':'MVP en no-code qui cassait en démo, onboarding à 9 étapes, churn utilisateur massif la première semaine.',
+      'work.c2.solution':'Refonte React + API Node propre, onboarding ramené à 3 étapes avec états vides guidés et empty-states animés.',
+      'work.c2.result':'Première levée de fonds signée. Démo produit bouclée en 4 minutes au lieu de 15.',
+      'work.c2.s1':'churn J+7','work.c2.s2':'activation','work.c2.s3':'seed levé',
+      'work.c3.tag':'site vitrine · wordpress headless',
+      'work.c3.title':'Cabinet Lefèvre — avocats, confiance et clarté',
+      'work.c3.problem':'Site daté, non-responsive, aucun formulaire de contact qualifié. Les prospects appelaient sans contexte.',
+      'work.c3.solution':'WordPress en backoffice, front Next.js, formulaire intelligent avec qualification par domaine juridique.',
+      'work.c3.result':'Les dossiers arrivent pré-qualifiés. Le cabinet signe 30 % plus de rendez-vous réellement convertis.',
+      'work.c3.s1':'leads qualifiés','work.c3.s2':'lcp mobile','work.c3.s3':'accessibilité',
+      'exp.eyebrow':'02 / expérience',
+      'exp.h2':'Deux étapes, <span class="accent">une année.</span>',
+      'exp.lead':'Depuis 2026 : de lead frontend dans une équipe milanaise au studio indépendant à Novoli.',
+      'exp.e1.year':'avr 2026 — aujourd\'hui','exp.e1.company':'Studio Spalluto · Novoli','exp.e1.role':'Freelance · design & code',
+      'exp.e1.desc':'Projets sur mesure pour des marques italiennes et internationales. Du premier wireframe au déploiement, avec un œil sur la vitesse et un autre sur la typographie.',
+      'exp.e2.year':'janv — mars 2026','exp.e2.company':'Collettivo Digitale · Milan','exp.e2.role':'Lead Frontend Developer (contrat)',
+      'exp.e2.desc':'Pilotage du front sur un produit SaaS B2B. Refactor d\'une codebase legacy vers React + TypeScript, avec une réduction du bundle de 62 % et un onboarding ramené à 3 étapes.',
+      'stack.eyebrow':'03 / stack technique',
+      'stack.h2':'Les bons outils. <span class="accent">Pour votre problème.</span>',
+      'stack.lead':'Le choix techno suit votre contexte, jamais l\'inverse. Voilà la palette dans laquelle je pioche.',
+      'testi.eyebrow':'03 / témoignages',
+      'testi.h2':'Ce que disent <span class="accent">les client·e·s.</span>',
+      'testi.lead':'Les retours qui comptent vraiment viennent toujours plusieurs mois après la mise en ligne.',
+      'testi.t1.quote':'Depuis que le site est en ligne, les réservations du weekend ont doublé. Les gens trouvent le menu, voient les photos et réservent directement depuis le téléphone. Ça change tout.',
+      'testi.t1.role':'Propriétaire · Bar à Lecce',
+      'testi.t2.quote':'Le site a sorti l\'hôtel de notre circuit local. Plus de visites, plus de demandes, plus de vrais clients — fini les simples curieux qui passent.',
+      'testi.t2.role':'Directrice · Hôtel à Gallipoli',
+      'blog.eyebrow':'04 / blog technique',
+      'blog.h2':'Notes de terrain, <span class="accent">sans bullshit.</span>',
+      'blog.lead':'Quelques recettes courtes, écrites quand un projet me force à creuser un sujet précis.',
+      'blog.p1.cat':'performance','blog.p1.title':'Comment optimiser les images pour le web en 2026',
+      'blog.p1.excerpt':'AVIF, WebP, <code>srcset</code> bien fait et <code>loading="lazy"</code> : le kit minimum pour diviser votre LCP par 3.',
+      'blog.p2.cat':'seo technique','blog.p2.title':'Next.js App Router : les pièges SEO qu\'on oublie tous',
+      'blog.p2.excerpt':'Metadata dynamiques, canonicals, sitemap streamé. Les trois erreurs qui m\'ont coûté des clients — et comment les éviter.',
+      'blog.p3.cat':'ui · css','blog.p3.title':'Micro-interactions : 3 principes pour ne pas tomber dans le gadget',
+      'blog.p3.excerpt':'Quand une animation sert l\'utilisateur vs. quand elle le saoule. Exemples de code GSAP et CSS natif.',
+      'blog.read':'Lire l\'article →',
+      'cta.eyebrow':'contact / info',
+      'cta.h2':'On en <span class="accent">discute autour d\'un café</span> ?',
+      'cta.text':'Écrivez-moi en deux lignes ce que vous avez en tête. Je réponds sous 48 h, en visio ou en présentiel.',
+      'cta.secondary':'Revoir l\'expérience',
+      'footer.text':'© 2026 Emanuela Spalluto · design & code · Novoli / remote'
+    }
+  };
+
+  function applyLang(lang){
+    const dict = I18N[lang] || I18N.it;
+    document.documentElement.lang = lang;
+    document.getElementById('pageTitle').textContent = dict['page.title'];
+    document.getElementById('metaDesc').setAttribute('content', dict['page.desc']);
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key] !== undefined) el.textContent = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const key = el.getAttribute('data-i18n-html');
+      if (dict[key] !== undefined) el.innerHTML = dict[key];
+    });
+
+    document.querySelectorAll('.lang-switch button').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+    });
+
+    try { localStorage.setItem('es_lang', lang); } catch(e){}
+  }
+
+  const saved = (() => { try { return localStorage.getItem('es_lang'); } catch(e){ return null; } })();
+  applyLang(saved && I18N[saved] ? saved : 'it');
+
+  document.querySelectorAll('.lang-switch button').forEach(b => {
+    b.addEventListener('click', () => applyLang(b.getAttribute('data-lang')));
+  });
+
+  // Nav scroll state
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 20);
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.12, rootMargin:'0px 0px -60px 0px'});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ES badge parallax tilt
+  const badge = document.getElementById('esBadge');
+  const visual = document.getElementById('heroVisual');
+  if (visual && window.matchMedia('(hover:hover)').matches){
+    visual.addEventListener('mousemove', (e) => {
+      const r = visual.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5;
+      const y = (e.clientY - r.top) / r.height - .5;
+      badge.style.transform = `perspective(1000px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-6px)`;
+    });
+    visual.addEventListener('mouseleave', () => {
+      badge.style.transform = '';
+    });
+  }
+
+  // Cursor glow
+  const glow = document.getElementById('cursorGlow');
+  if (window.matchMedia('(hover:hover)').matches){
+    document.addEventListener('mousemove', (e) => {
+      glow.style.opacity = '1';
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+    document.addEventListener('mouseleave', () => glow.style.opacity = '0');
+  }
+
+</script>
+</body>
+</html>
