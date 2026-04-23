@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<meta name="description" id="metaDesc" content="Emanuela Spalluto — studio di web design & code. Siti veloci che trasformano i visitatori in clienti." />
+<meta name="description" id="metaDesc" content="Ema — studio di web design & code. Siti veloci che trasformano i visitatori in clienti." />
 <meta name="theme-color" content="#0a0a0a" />
-<title id="pageTitle">Emanuela Spalluto · studio / 2026 · design & code</title>
+<title id="pageTitle">Ema · studio / 2026 · design & code</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -225,8 +225,34 @@
   .marquee-track span::before{content:"◇";color:var(--gold);font-size:10px}
   @keyframes scroll{to{transform:translateX(-50%)}}
 
+  /* Inline ES mark (next to brand-name mentions) */
+  .inline-es{
+    display:inline-block;width:.95em;height:.95em;
+    vertical-align:-.18em;margin:0 .22em 0 0;color:var(--ink);
+  }
+
+  /* ---------- Background / chi sono ---------- */
+  #background{padding:130px 28px;max-width:1200px;margin:0 auto}
+  .bg-inner{max-width:760px;margin:0 auto;text-align:center;position:relative}
+  .bg-inner::before{
+    content:"";position:absolute;top:-30px;left:50%;transform:translateX(-50%);
+    width:1px;height:60px;background:linear-gradient(to bottom, transparent, var(--gold));
+  }
+  .bg-inner .eyebrow{margin-bottom:24px}
+  .bg-text{
+    font-size:21px;line-height:1.65;color:var(--ink);
+    font-weight:400;margin:30px auto 0;max-width:700px;letter-spacing:-.005em;
+  }
+  .bg-text b{color:var(--gold);font-weight:600}
+  .bg-tags{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:38px}
+  .bg-tags span{
+    font-family:'JetBrains Mono',monospace;font-size:11px;
+    padding:6px 14px;border:1px solid var(--line);border-radius:999px;
+    color:var(--muted);letter-spacing:.1em;text-transform:lowercase;
+  }
+
   /* ---------- Services ---------- */
-  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .services{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:920px;margin:0 auto}
   .service{
     padding:36px 32px;border:1px solid var(--line);border-radius:var(--radius);
     background:linear-gradient(180deg,rgba(201,162,74,.04),transparent);
@@ -401,8 +427,8 @@
 
   /* Contact card block */
   .contact-card{
-    max-width:780px;margin:50px auto 0;
-    display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;
+    max-width:560px;margin:50px auto 0;
+    display:grid;grid-template-columns:1fr 1fr;gap:1px;
     background:var(--line);border:1px solid var(--line);border-radius:var(--radius);
     overflow:hidden;text-align:left;
   }
@@ -491,13 +517,12 @@
 <header class="nav" id="nav">
   <a href="#top" class="logo">
     <svg style="color:var(--ink)"><use href="#es-logo"/></svg>
-    <span class="logo-text">studio&nbsp;<b>emanuela&nbsp;spalluto</b>&nbsp;/&nbsp;2026</span>
+    <span class="logo-text">studio&nbsp;<b>Ema</b>&nbsp;/&nbsp;2026</span>
   </a>
   <nav>
     <ul>
       <li><a href="#services" data-i18n="nav.services">Servizi</a></li>
       <li><a href="#experience" data-i18n="nav.experience">Esperienze</a></li>
-      <li><a href="#testimonials" data-i18n="nav.testimonials">Testimonianze</a></li>
     </ul>
   </nav>
   <div class="nav-right">
@@ -540,7 +565,7 @@
         </div>
       </div>
       <p class="hero-sub hero-sub-right reveal" data-i18n-html="hero.sub">
-        Sono <b>Emanuela Spalluto</b>, sviluppatrice web freelance in Puglia. Disegno le vostre interfacce e le sviluppo io stessa, dal primo wireframe alla messa online.
+        Sono <svg class="inline-es" aria-hidden="true"><use href="#es-logo"/></svg><b>Ema</b>, sviluppatrice web freelance in Puglia. Disegno le vostre interfacce e le sviluppo io stessa, dal primo wireframe alla messa online.
       </p>
     </div>
   </div>
@@ -557,6 +582,20 @@
   </div>
 </section>
 
+<!-- BACKGROUND -->
+<section id="background">
+  <div class="bg-inner">
+    <div class="eyebrow reveal" data-i18n="bg.eyebrow">// chi sono</div>
+    <h2 class="reveal" data-i18n-html="bg.h2">Prima del codice, <span class="accent">tanti anni dietro al bancone.</span></h2>
+    <p class="bg-text reveal" data-i18n-html="bg.text">Ho lavorato a lungo nei <b>bar</b>, nei <b>ristoranti</b> e nei <b>negozi</b> — in sala, in cucina, in cassa. So di prima mano cosa fa entrare le persone, cosa le fa tornare, e cosa fa la differenza tra un locale pieno e uno mezzo vuoto. I siti che faccio per voi nascono da lì: non parlano di tecnologia, parlano di clienti.</p>
+    <div class="bg-tags reveal">
+      <span data-i18n="bg.tag1">esperienza in sala</span>
+      <span data-i18n="bg.tag2">stagioni in cucina</span>
+      <span data-i18n="bg.tag3">anni dietro alla cassa</span>
+    </div>
+  </div>
+</section>
+
 <!-- SERVICES -->
 <section id="services">
   <div class="eyebrow reveal" data-i18n="services.eyebrow">01 / servizi</div>
@@ -566,21 +605,15 @@
   <div class="services">
     <div class="service reveal">
       <span class="service-num">(01)</span>
-      <h3 data-i18n="services.s1.title">Siti e landing page che convertono</h3>
-      <p data-i18n="services.s1.desc">One-page, multi-pagina, e-commerce. Struttura chiara, messaggio preciso, funnel pensato per l'azione.</p>
-      <div class="metric" data-i18n="services.s1.metric">→ Tasso di conversione ×2 in media</div>
+      <h3 data-i18n="services.s1.title">Sito vetrina, trovato su Google</h3>
+      <p data-i18n="services.s1.desc">Quando le persone cercano "ristorante a Lecce" o "hotel a Gallipoli", il link del vostro sito appare direttamente di fianco al vostro locale nei risultati Google. Prestazioni, menu e prezzi visibili al primo colpo d'occhio. Più visite, più clienti che entrano già convinti.</p>
+      <div class="metric" data-i18n="services.s1.metric">→ Posizionato sulle ricerche locali</div>
     </div>
     <div class="service reveal">
       <span class="service-num">(02)</span>
-      <h3 data-i18n="services.s2.title">Applicazioni web su misura</h3>
-      <p data-i18n="services.s2.desc">Dashboard, aree clienti, strumenti interni. React / Vue lato front, Node / headless CMS lato back.</p>
-      <div class="metric" data-i18n="services.s2.metric">→ Architettura scalabile e manutenibile</div>
-    </div>
-    <div class="service reveal">
-      <span class="service-num">(03)</span>
-      <h3 data-i18n="services.s3.title">Audit e ottimizzazione performance</h3>
-      <p data-i18n="services.s3.desc">Core Web Vitals, SEO tecnica, accessibilità. Rimetto il vostro sito esistente in ordine di marcia.</p>
-      <div class="metric" data-i18n="services.s3.metric">→ LCP sotto i 2 s · punteggio 95+ Lighthouse</div>
+      <h3 data-i18n="services.s2.title">Sito con prenotazioni online</h3>
+      <p data-i18n="services.s2.desc">Calendario integrato, prenotazioni dirette, conferme automatiche. I clienti prenotano la sera, il weekend, anche mentre dormite. Il vostro locale si riempie da solo, senza un'altra telefonata da prendere.</p>
+      <div class="metric" data-i18n="services.s2.metric">→ Tempo guadagnato + locale sempre pieno</div>
     </div>
   </div>
 </section>
@@ -596,47 +629,23 @@
     <article class="exp reveal">
       <div class="exp-top">
         <span class="exp-year" data-i18n="exp.e1.year">apr 2026 — oggi</span>
-        <span class="exp-company" data-i18n="exp.e1.company">Studio Spalluto · Novoli</span>
+        <span class="exp-company" data-i18n="exp.e1.company"><svg class="inline-es" aria-hidden="true"><use href="#es-logo"/></svg>Ema Bari</span>
       </div>
-      <span class="exp-role" data-i18n="exp.e1.role">Freelance · design & code</span>
+      <span class="exp-role" data-i18n="exp.e1.role">design & code</span>
       <p class="exp-desc" data-i18n="exp.e1.desc">Progetti su misura per brand italiani e internazionali. Dal primo wireframe al deploy, con un occhio alla velocità e uno alla tipografia.</p>
       <div class="exp-tags"><span class="exp-tag">Next.js</span><span class="exp-tag">WordPress</span><span class="exp-tag">Shopify</span><span class="exp-tag">SEO</span></div>
     </article>
 
     <article class="exp reveal">
       <div class="exp-top">
-        <span class="exp-year" data-i18n="exp.e2.year">gen — mar 2026</span>
-        <span class="exp-company" data-i18n="exp.e2.company">Collettivo Digitale · Milano</span>
+        <span class="exp-year" data-i18n="exp.e2.year">mar 2025 — mar 2026</span>
+        <span class="exp-company" data-i18n="exp.e2.company">Aulab · Hackademy</span>
       </div>
-      <span class="exp-role" data-i18n="exp.e2.role">Lead Frontend Developer (contratto)</span>
-      <p class="exp-desc" data-i18n="exp.e2.desc">Guida del team front su un prodotto SaaS B2B. Refactor di una codebase legacy verso React + TypeScript, con riduzione del bundle del 62% e onboarding ridotto a 3 passaggi.</p>
-      <div class="exp-tags"><span class="exp-tag">React</span><span class="exp-tag">TypeScript</span><span class="exp-tag">Node.js</span><span class="exp-tag">Design System</span></div>
+      <span class="exp-role" data-i18n="exp.e2.role">Formazione Web Developer Full Stack</span>
+      <p class="exp-desc" data-i18n="exp.e2.desc">Un anno intensivo di formazione in digitale e sviluppo web: HTML, CSS, JavaScript, PHP, Laravel, MySQL. Dal primo wireframe al deploy, ho imparato a costruire applicazioni web complete, dal frontend al backend, e a pensare come una sviluppatrice.</p>
+      <div class="exp-tags"><span class="exp-tag">HTML / CSS</span><span class="exp-tag">JavaScript</span><span class="exp-tag">PHP / Laravel</span><span class="exp-tag">MySQL</span></div>
     </article>
 
-  </div>
-</section>
-
-<!-- TESTIMONIALS -->
-<section id="testimonials">
-  <div class="eyebrow reveal" data-i18n="testi.eyebrow">03 / testimonianze</div>
-  <h2 class="reveal" data-i18n-html="testi.h2">Cosa dicono <span class="accent">i clienti.</span></h2>
-  <p class="lead reveal" data-i18n="testi.lead">I feedback che contano davvero arrivano sempre diversi mesi dopo la messa online.</p>
-
-  <div class="testimonials">
-    <div class="testimonial reveal">
-      <p data-i18n="testi.t1.quote">Da quando il sito è online, le prenotazioni del weekend sono raddoppiate. La gente trova il menu, vede le foto e prenota direttamente dal telefono. Cambia tutto.</p>
-      <div class="testi-author">
-        <div class="testi-avatar">L</div>
-        <div><strong>Lorenzo</strong><span data-i18n="testi.t1.role">Proprietario · Bar a Lecce</span></div>
-      </div>
-    </div>
-    <div class="testimonial reveal">
-      <p data-i18n="testi.t2.quote">Il sito ha portato l'hotel fuori dal nostro circuito locale. Più visite, più richieste, più clienti veri — non più solo curiosi che guardano e basta.</p>
-      <div class="testi-author">
-        <div class="testi-avatar">A</div>
-        <div><strong>Anna</strong><span data-i18n="testi.t2.role">Direttrice · Hotel a Gallipoli</span></div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -652,17 +661,13 @@
       <span class="v"><a href="tel:+393716913132">+39 371 691 3132</a></span>
     </div>
     <div class="contact-item">
-      <span class="k">adr</span>
-      <span class="v">Via Gaetano Bruneti 37<br>73051 Novoli, IT</span>
-    </div>
-    <div class="contact-item">
       <span class="k">web</span>
-      <span class="v"><a href="https://spallutoemanuela.it">spallutoemanuela.it</a></span>
+      <span class="v"><a href="https://ema.it">ema.it</a></span>
     </div>
   </div>
 
   <div class="cta-row reveal" style="justify-content:center;margin-top:40px">
-    <a href="mailto:hello@spallutoemanuela.it" class="btn btn-primary">hello@spallutoemanuela.it <span class="arrow">→</span></a>
+    <a href="mailto:hello@ema.it" class="btn btn-primary">hello@ema.it <span class="arrow">→</span></a>
     <a href="#experience" class="btn btn-ghost" data-i18n="cta.secondary">Rivedi le esperienze</a>
   </div>
 </section>
@@ -670,7 +675,7 @@
 <footer>
   <div class="foot-left">
     <svg style="color:var(--gold)"><use href="#es-logo"/></svg>
-    <span data-i18n="footer.text">© 2026 Emanuela Spalluto · design & code · Novoli / remote</span>
+    <span data-i18n="footer.text">© 2026 Ema · design & code · remote</span>
   </div>
 </footer>
 
@@ -678,26 +683,27 @@
   // ---------------- i18n dictionary ----------------
   const I18N = {
     it: {
-      'page.title': 'Emanuela Spalluto · studio / 2026 · design & code',
-      'page.desc': 'Emanuela Spalluto — studio di web design & code. Siti veloci che trasformano i visitatori in clienti.',
+      'page.title': 'Ema · studio / 2026 · design & code',
+      'page.desc': 'Ema — studio di web design & code. Siti veloci che trasformano i visitatori in clienti.',
       'nav.services':'Servizi','nav.experience':'Esperienze','nav.stack':'Stack','nav.testimonials':'Testimonianze','nav.blog':'Blog','nav.cta':'→ Contattami',
       'hero.name':'studio / 2026',
       'hero.title.l1':'Siti veloci','hero.title.l2':'che trasformano','hero.title.l3prefix':'i visitatori in ','hero.title.l3accent':'clienti.',
-      'hero.sub':'Sono <b>Emanuela Spalluto</b>, sviluppatrice web freelance in Puglia. Disegno le vostre interfacce e le sviluppo io stessa, dal primo wireframe alla messa online.',
+      'hero.sub':'Sono <svg class="inline-es" aria-hidden="true"><use href="#es-logo"/></svg><b>Ema</b>, sviluppatrice web freelance in Puglia. Disegno le vostre interfacce e le sviluppo io stessa, dal primo wireframe alla messa online.',
       'hero.ctaPrimary':'Parliamo del vostro progetto','hero.ctaSecondary':'Vedi le esperienze',
       'marquee.a11y':'Accessibilità WCAG',
+      'bg.eyebrow':'// chi sono',
+      'bg.h2':'Prima del codice, <span class="accent">tanti anni dietro al bancone.</span>',
+      'bg.text':'Ho lavorato a lungo nei <b>bar</b>, nei <b>ristoranti</b> e nei <b>negozi</b> — in sala, in cucina, in cassa. So di prima mano cosa fa entrare le persone, cosa le fa tornare, e cosa fa la differenza tra un locale pieno e uno mezzo vuoto. I siti che faccio per voi nascono da lì: non parlano di tecnologia, parlano di clienti.',
+      'bg.tag1':'esperienza in sala','bg.tag2':'stagioni in cucina','bg.tag3':'anni dietro alla cassa',
       'services.eyebrow':'01 / servizi',
       'services.h2':'Il vostro sito, <span class="accent">davvero pensato</span> per vendere.',
-      'services.lead':'Tre modi di lavorare insieme, a seconda di dove vi trovate oggi.',
-      'services.s1.title':'Siti e landing page che convertono',
-      'services.s1.desc':'One-page, multi-pagina, e-commerce. Struttura chiara, messaggio preciso, funnel pensato per l\'azione.',
-      'services.s1.metric':'→ Tasso di conversione ×2 in media',
-      'services.s2.title':'Applicazioni web su misura',
-      'services.s2.desc':'Dashboard, aree clienti, strumenti interni. React / Vue lato front, Node / headless CMS lato back.',
-      'services.s2.metric':'→ Architettura scalabile e manutenibile',
-      'services.s3.title':'Audit e ottimizzazione performance',
-      'services.s3.desc':'Core Web Vitals, SEO tecnica, accessibilità. Rimetto il vostro sito esistente in ordine di marcia.',
-      'services.s3.metric':'→ LCP sotto i 2 s · punteggio 95+ Lighthouse',
+      'services.lead':'Due formule, un solo obiettivo: portarvi più clienti, anche quando non siete davanti al telefono.',
+      'services.s1.title':'Sito vetrina, trovato su Google',
+      'services.s1.desc':'Quando le persone cercano "ristorante a Lecce" o "hotel a Gallipoli", il link del vostro sito appare direttamente di fianco al vostro locale nei risultati Google. Prestazioni, menu e prezzi visibili al primo colpo d\'occhio. Più visite, più clienti che entrano già convinti.',
+      'services.s1.metric':'→ Posizionato sulle ricerche locali',
+      'services.s2.title':'Sito con prenotazioni online',
+      'services.s2.desc':'Calendario integrato, prenotazioni dirette, conferme automatiche. I clienti prenotano la sera, il weekend, anche mentre dormite. Il vostro locale si riempie da solo, senza un\'altra telefonata da prendere.',
+      'services.s2.metric':'→ Tempo guadagnato + locale sempre pieno',
       'work.eyebrow':'02 / casi studio',
       'work.h2':'Il problema. La mia soluzione. <span class="accent">Il risultato.</span>',
       'work.lead':'Tre progetti recenti, raccontati dal vincolo iniziale fino al numero finale misurato sei mesi dopo.',
@@ -721,12 +727,12 @@
       'work.c3.result':'I dossier arrivano pre-qualificati. Lo studio firma il 30% di appuntamenti in più realmente convertiti.',
       'work.c3.s1':'lead qualificati','work.c3.s2':'lcp mobile','work.c3.s3':'accessibilità',
       'exp.eyebrow':'02 / esperienze',
-      'exp.h2':'Due tappe, <span class="accent">un anno.</span>',
-      'exp.lead':'Dal 2026: da lead frontend in un team milanese allo studio indipendente a Novoli.',
-      'exp.e1.year':'apr 2026 — oggi','exp.e1.company':'Studio Spalluto · Novoli','exp.e1.role':'Freelance · design & code',
+      'exp.h2':'Due tappe, <span class="accent">una direzione.</span>',
+      'exp.lead':'Dalla scuola Aulab allo studio indipendente a Bari.',
+      'exp.e1.year':'apr 2026 — oggi','exp.e1.company':'Ema Bari','exp.e1.role':'design & code',
       'exp.e1.desc':'Progetti su misura per brand italiani e internazionali. Dal primo wireframe al deploy, con un occhio alla velocità e uno alla tipografia.',
-      'exp.e2.year':'gen — mar 2026','exp.e2.company':'Collettivo Digitale · Milano','exp.e2.role':'Lead Frontend Developer (contratto)',
-      'exp.e2.desc':'Guida del team front su un prodotto SaaS B2B. Refactor di una codebase legacy verso React + TypeScript, con riduzione del bundle del 62% e onboarding ridotto a 3 passaggi.',
+      'exp.e2.year':'mar 2025 — mar 2026','exp.e2.company':'Aulab · Hackademy','exp.e2.role':'Formazione Web Developer Full Stack',
+      'exp.e2.desc':'Un anno intensivo di formazione in digitale e sviluppo web: HTML, CSS, JavaScript, PHP, Laravel, MySQL. Dal primo wireframe al deploy, ho imparato a costruire applicazioni web complete, dal frontend al backend, e a pensare come una sviluppatrice.',
       'stack.eyebrow':'03 / stack tecnico',
       'stack.h2':'Gli strumenti giusti. <span class="accent">Per il vostro problema.</span>',
       'stack.lead':'La scelta tecnologica segue il vostro contesto, mai il contrario. Ecco la palette in cui pesco.',
@@ -751,29 +757,30 @@
       'cta.h2':'Ne parliamo <span class="accent">davanti a un caffè</span>?',
       'cta.text':'Scrivetemi in due righe cosa avete in mente. Rispondo entro 48 h, in video o di persona.',
       'cta.secondary':'Rivedi le esperienze',
-      'footer.text':'© 2026 Emanuela Spalluto · design & code · Novoli / remote'
+      'footer.text':'© 2026 Ema · design & code · remote'
     },
     en: {
-      'page.title': 'Emanuela Spalluto · studio / 2026 · design & code',
-      'page.desc': 'Emanuela Spalluto — web design & code studio. Fast websites that turn visitors into clients.',
+      'page.title': 'Ema · studio / 2026 · design & code',
+      'page.desc': 'Ema — web design & code studio. Fast websites that turn visitors into clients.',
       'nav.services':'Services','nav.experience':'Experience','nav.stack':'Stack','nav.testimonials':'Testimonials','nav.blog':'Blog','nav.cta':'→ Get in touch',
       'hero.name':'studio / 2026',
       'hero.title.l1':'Fast websites','hero.title.l2':'that turn','hero.title.l3prefix':'visitors into ','hero.title.l3accent':'clients.',
-      'hero.sub':'I\'m <b>Emanuela Spalluto</b>, a freelance web developer based in Puglia, Italy. I design your interfaces and code them myself, from the first wireframe to launch day.',
+      'hero.sub':'I\'m <svg class="inline-es" aria-hidden="true"><use href="#es-logo"/></svg><b>Ema</b>, a freelance web developer based in Puglia, Italy. I design your interfaces and code them myself, from the first wireframe to launch day.',
       'hero.ctaPrimary':'Let\'s talk about your project','hero.ctaSecondary':'See the experience',
       'marquee.a11y':'WCAG accessibility',
+      'bg.eyebrow':'// background',
+      'bg.h2':'Before code, <span class="accent">years behind the counter.</span>',
+      'bg.text':'I worked for years in <b>bars</b>, <b>restaurants</b> and <b>shops</b> — front of house, kitchen, cashier. I know first-hand what makes people walk in, what makes them come back, and what makes the difference between a full venue and a half-empty one. The sites I build for you come from that: they\'re not about technology, they\'re about clients.',
+      'bg.tag1':'front of house','bg.tag2':'kitchen seasons','bg.tag3':'years at the till',
       'services.eyebrow':'01 / services',
       'services.h2':'Your site, <span class="accent">truly built</span> to sell.',
-      'services.lead':'Three ways to work together, depending on where you are today.',
-      'services.s1.title':'Sites & landing pages that convert',
-      'services.s1.desc':'One-page, multi-page, e-commerce. Clear structure, precise message, funnel built for action.',
-      'services.s1.metric':'→ Conversion rate ×2 on average',
-      'services.s2.title':'Custom web applications',
-      'services.s2.desc':'Dashboards, client portals, internal tools. React / Vue on the front, Node / headless CMS on the back.',
-      'services.s2.metric':'→ Scalable & maintainable architecture',
-      'services.s3.title':'Performance audit & optimization',
-      'services.s3.desc':'Core Web Vitals, technical SEO, accessibility. I bring your existing site back up to speed.',
-      'services.s3.metric':'→ LCP under 2 s · 95+ Lighthouse score',
+      'services.lead':'Two formulas, one goal: bringing you more clients, even when you\'re not next to the phone.',
+      'services.s1.title':'Showcase site, found on Google',
+      'services.s1.desc':'When people search "restaurant in Lecce" or "Gallipoli hotel", your website link appears right next to your business in Google results. Services, menu and prices visible at first glance. More visits, more clients who walk in already convinced.',
+      'services.s1.metric':'→ Ranked on local searches',
+      'services.s2.title':'Site with online booking',
+      'services.s2.desc':'Built-in calendar, direct bookings, automatic confirmations. Clients book in the evening, on weekends, even while you sleep. Your venue fills up on its own, without another phone call to take.',
+      'services.s2.metric':'→ Time saved + always-full bookings',
       'work.eyebrow':'02 / case studies',
       'work.h2':'The problem. My solution. <span class="accent">The result.</span>',
       'work.lead':'Three recent projects, told from the starting constraint to the final number measured six months later.',
@@ -797,12 +804,12 @@
       'work.c3.result':'Files arrive pre-qualified. The firm signs 30% more genuinely-converted appointments.',
       'work.c3.s1':'qualified leads','work.c3.s2':'mobile lcp','work.c3.s3':'accessibility',
       'exp.eyebrow':'02 / experience',
-      'exp.h2':'Two chapters, <span class="accent">one year.</span>',
-      'exp.lead':'Since 2026: from frontend lead in a Milan team to an independent studio in Novoli.',
-      'exp.e1.year':'apr 2026 — today','exp.e1.company':'Studio Spalluto · Novoli','exp.e1.role':'Freelance · design & code',
+      'exp.h2':'Two steps, <span class="accent">one direction.</span>',
+      'exp.lead':'From the Aulab school to an independent studio in Bari.',
+      'exp.e1.year':'apr 2026 — today','exp.e1.company':'Ema Bari','exp.e1.role':'design & code',
       'exp.e1.desc':'Custom projects for Italian and international brands. From the first wireframe to deploy, with an eye on speed and another on typography.',
-      'exp.e2.year':'jan — mar 2026','exp.e2.company':'Collettivo Digitale · Milan','exp.e2.role':'Lead Frontend Developer (contract)',
-      'exp.e2.desc':'Leading the frontend team on a B2B SaaS product. Refactor of a legacy codebase to React + TypeScript, with a 62% bundle-size reduction and onboarding cut to 3 steps.',
+      'exp.e2.year':'mar 2025 — mar 2026','exp.e2.company':'Aulab · Hackademy','exp.e2.role':'Full Stack Web Developer training',
+      'exp.e2.desc':'An intensive one-year program in digital and web development: HTML, CSS, JavaScript, PHP, Laravel, MySQL. From the first wireframe to deploy, I learned to build complete web applications — from frontend to backend — and to think like a developer.',
       'stack.eyebrow':'03 / tech stack',
       'stack.h2':'The right tools. <span class="accent">For your problem.</span>',
       'stack.lead':'Tech choices follow your context, never the other way around. Here\'s the palette I draw from.',
@@ -827,29 +834,30 @@
       'cta.h2':'Let\'s <span class="accent">chat over coffee</span>?',
       'cta.text':'Email me in two lines what\'s on your mind. I reply within 48 h, over video or in person.',
       'cta.secondary':'See the experience again',
-      'footer.text':'© 2026 Emanuela Spalluto · design & code · Novoli / remote'
+      'footer.text':'© 2026 Ema · design & code · remote'
     },
     fr: {
-      'page.title': 'Emanuela Spalluto · studio / 2026 · design & code',
-      'page.desc': 'Emanuela Spalluto — studio web design & code. Des sites rapides qui transforment les visiteurs en clients.',
+      'page.title': 'Ema · studio / 2026 · design & code',
+      'page.desc': 'Ema — studio web design & code. Des sites rapides qui transforment les visiteurs en clients.',
       'nav.services':'Services','nav.experience':'Expérience','nav.stack':'Stack','nav.testimonials':'Témoignages','nav.blog':'Blog','nav.cta':'→ Me contacter',
       'hero.name':'studio / 2026',
       'hero.title.l1':'Des sites rapides','hero.title.l2':'qui transforment','hero.title.l3prefix':'les visiteurs en ','hero.title.l3accent':'clients.',
-      'hero.sub':'Je suis <b>Emanuela Spalluto</b>, développeuse web freelance basée dans les Pouilles. Je dessine vos interfaces et je les code moi-même, du premier wireframe à la mise en ligne.',
+      'hero.sub':'Je suis <svg class="inline-es" aria-hidden="true"><use href="#es-logo"/></svg><b>Ema</b>, développeuse web freelance basée dans les Pouilles. Je dessine vos interfaces et je les code moi-même, du premier wireframe à la mise en ligne.',
       'hero.ctaPrimary':'Discutons de votre projet','hero.ctaSecondary':'Voir l\'expérience',
       'marquee.a11y':'Accessibilité WCAG',
+      'bg.eyebrow':'// parcours',
+      'bg.h2':'Avant le code, <span class="accent">des années derrière le comptoir.</span>',
+      'bg.text':'J\'ai travaillé pendant des années dans les <b>bars</b>, les <b>restaurants</b> et les <b>commerces</b> — en salle, en cuisine, à la caisse. Je sais de première main ce qui fait entrer les gens, ce qui les fait revenir, et ce qui fait la différence entre un établissement plein et un autre à moitié vide. Les sites que je vous fais viennent de là : ils ne parlent pas de technologie, ils parlent de clients.',
+      'bg.tag1':'expérience en salle','bg.tag2':'saisons en cuisine','bg.tag3':'années en caisse',
       'services.eyebrow':'01 / services',
       'services.h2':'Votre site, <span class="accent">vraiment pensé</span> pour vendre.',
-      'services.lead':'Trois manières de travailler ensemble, selon là où vous en êtes aujourd\'hui.',
-      'services.s1.title':'Sites & landing pages qui convertissent',
-      'services.s1.desc':'One-page, multi-pages, e-commerce. Structure claire, message précis, tunnel pensé pour l\'action.',
-      'services.s1.metric':'→ Taux de conversion ×2 en moyenne',
-      'services.s2.title':'Applications web sur mesure',
-      'services.s2.desc':'Dashboards, espaces client, outils internes. React / Vue côté front, Node / headless CMS côté back.',
-      'services.s2.metric':'→ Architecture scalable & maintenable',
-      'services.s3.title':'Audit & optimisation performance',
-      'services.s3.desc':'Core Web Vitals, SEO technique, accessibilité. Je remets votre site existant en ordre de marche.',
-      'services.s3.metric':'→ LCP sous 2 s · score 95+ Lighthouse',
+      'services.lead':'Deux formules, un seul objectif : vous ramener plus de clients, même quand vous n\'êtes pas devant le téléphone.',
+      'services.s1.title':'Site vitrine, visible sur Google',
+      'services.s1.desc':'Quand les gens cherchent "restaurant à Lecce" ou "hôtel Gallipoli", le lien de votre site apparaît directement à côté de votre établissement dans les résultats Google. Prestations, menu et prix visibles dès le premier regard. Plus de visites, plus de clients qui entrent déjà convaincus.',
+      'services.s1.metric':'→ Bien positionné sur les recherches locales',
+      'services.s2.title':'Site avec prise de rendez-vous',
+      'services.s2.desc':'Calendrier intégré, réservations directes, confirmations automatiques. Les clients réservent le soir, le weekend, même pendant que vous dormez. Votre établissement se remplit tout seul, sans un téléphone de plus à décrocher.',
+      'services.s2.metric':'→ Temps gagné + planning toujours plein',
       'work.eyebrow':'02 / études de cas',
       'work.h2':'Le problème. Ma solution. <span class="accent">Le résultat.</span>',
       'work.lead':'Trois projets récents, racontés depuis la contrainte de départ jusqu\'au chiffre final mesuré six mois après.',
@@ -873,12 +881,12 @@
       'work.c3.result':'Les dossiers arrivent pré-qualifiés. Le cabinet signe 30 % plus de rendez-vous réellement convertis.',
       'work.c3.s1':'leads qualifiés','work.c3.s2':'lcp mobile','work.c3.s3':'accessibilité',
       'exp.eyebrow':'02 / expérience',
-      'exp.h2':'Deux étapes, <span class="accent">une année.</span>',
-      'exp.lead':'Depuis 2026 : de lead frontend dans une équipe milanaise au studio indépendant à Novoli.',
-      'exp.e1.year':'avr 2026 — aujourd\'hui','exp.e1.company':'Studio Spalluto · Novoli','exp.e1.role':'Freelance · design & code',
+      'exp.h2':'Deux étapes, <span class="accent">une direction.</span>',
+      'exp.lead':'De l\'école Aulab au studio indépendant à Bari.',
+      'exp.e1.year':'avr 2026 — aujourd\'hui','exp.e1.company':'Ema Bari','exp.e1.role':'design & code',
       'exp.e1.desc':'Projets sur mesure pour des marques italiennes et internationales. Du premier wireframe au déploiement, avec un œil sur la vitesse et un autre sur la typographie.',
-      'exp.e2.year':'janv — mars 2026','exp.e2.company':'Collettivo Digitale · Milan','exp.e2.role':'Lead Frontend Developer (contrat)',
-      'exp.e2.desc':'Pilotage du front sur un produit SaaS B2B. Refactor d\'une codebase legacy vers React + TypeScript, avec une réduction du bundle de 62 % et un onboarding ramené à 3 étapes.',
+      'exp.e2.year':'mars 2025 — mars 2026','exp.e2.company':'Aulab · Hackademy','exp.e2.role':'Formation Web Developer Full Stack',
+      'exp.e2.desc':'Une année intensive de formation en digital et développement web : HTML, CSS, JavaScript, PHP, Laravel, MySQL. Du premier wireframe au déploiement, j\'ai appris à construire des applications web complètes, du frontend au backend, et à penser en développeuse.',
       'stack.eyebrow':'03 / stack technique',
       'stack.h2':'Les bons outils. <span class="accent">Pour votre problème.</span>',
       'stack.lead':'Le choix techno suit votre contexte, jamais l\'inverse. Voilà la palette dans laquelle je pioche.',
@@ -903,7 +911,7 @@
       'cta.h2':'On en <span class="accent">discute autour d\'un café</span> ?',
       'cta.text':'Écrivez-moi en deux lignes ce que vous avez en tête. Je réponds sous 48 h, en visio ou en présentiel.',
       'cta.secondary':'Revoir l\'expérience',
-      'footer.text':'© 2026 Emanuela Spalluto · design & code · Novoli / remote'
+      'footer.text':'© 2026 Ema · design & code · remote'
     }
   };
 
